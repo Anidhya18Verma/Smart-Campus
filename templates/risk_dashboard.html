@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2 class="page-title">Risk Monitoring Dashboard</h2>
+
+    <!-- Risk Summary Cards -->
+    <div class="stats-grid">
+
+        <div class="stat-card critical">
+            <h3>Critical Risk</h3>
+            <p>{{ critical }}</p>
+        </div>
+
+        <div class="stat-card moderate">
+            <h3>Moderate Risk</h3>
+            <p>{{ moderate }}</p>
+        </div>
+
+        <div class="stat-card low">
+            <h3>Low Risk</h3>
+            <p>{{ low }}</p>
+        </div>
+
+    </div>
+
+    <!-- Chart Section -->
+    <div class="chart-container">
+        <h3 class="section-title">Risk Distribution</h3>
+
+        <!-- Only ONE canvas -->
+        <canvas id="riskChart"
+                data-critical="{{ critical }}"
+                data-moderate="{{ moderate }}"
+                data-low="{{ low }}">
+        </canvas>
+    </div>
+
+</div>
+
+{% endblock %}

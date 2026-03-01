@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+    <h2 class="page-title">Admin Control Panel</h2>
+
+    <div class="top-actions">
+        <a href="/dashboard" class="btn secondary">Back to Dashboard</a>
+        <a href="/logout" class="btn danger">Logout</a>
+    </div>
+
+    <div class="table-container">
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Priority</th>
+                    <th>Risk Level</th>
+                    <th>Status</th>
+                    <th>Created By</th>
+                    <th>Created At</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for incident in incidents %}
+                <tr>
+                    <td>{{ incident.id }}</td>
+                    <td>{{ incident.title }}</td>
+                    <td>
+                        <span class="badge priority-{{ incident.priority|lower }}">
+                            {{ incident.priority }}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge risk-{{ incident.risk_level|lower }}">
+                            {{ incident.risk_level }}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge status-{{ incident.status|lower }}">
+                            {{ incident.status }}
+                        </span>
+                    </td>
+                    <td>{{ incident.created_by }}</td>
+                    <td>{{ incident.created_at }}</td>
+
+                    <td>
+                        {% if incident.status != "Resolved" %}
+                        <a href="/resolve/{{ incident.id }}" class="btn small success">
+                            Mark Resolved
+                        </a>
+                        {% else %}
+                        <span class="resolved-text">✔ Done</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

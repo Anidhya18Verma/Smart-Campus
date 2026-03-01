@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="form-card">
+        <h2 class="page-title">Submit New Incident</h2>
+        <p class="form-subtitle">
+            Report infrastructure, IT, or campus-related service issues.
+        </p>
+
+        <form method="POST" class="incident-form">
+
+            <!-- Title -->
+            <div class="form-group">
+                <label>Incident Title</label>
+                <input type="text" name="title"
+                       placeholder="e.g. WiFi not working in Block A"
+                       required>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group">
+                <label>Description</label>
+                <textarea name="description"
+                          rows="4"
+                          placeholder="Describe the issue in detail..."
+                          required></textarea>
+            </div>
+
+            <!-- Priority -->
+            <div class="form-group">
+                <label>Priority Level</label>
+                <select name="priority" required>
+                    <option value="" disabled selected>Select priority</option>
+                    <option value="Low">Low (Minor inconvenience)</option>
+                    <option value="Medium">Medium (Service disruption)</option>
+                    <option value="High">High (Critical service failure)</option>
+                </select>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="form-actions">
+                <button type="submit" class="btn primary">
+                    Submit Incident
+                </button>
+
+                <a href="/dashboard" class="btn secondary">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}

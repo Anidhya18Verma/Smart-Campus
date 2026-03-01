@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Campus ITSM</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Chart JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <span class="logo">Smart Campus ITSM</span>
+        </div>
+
+        {% if session.get("user") %}
+        <div class="nav-right">
+
+            <!-- Dashboard (Everyone) -->
+            <a href="/dashboard">Dashboard</a>
+
+            <!-- Submit Incident (Students Only) -->
+            {% if session.get("role") != "admin" %}
+                <a href="/submit">Submit Incident</a>
+            {% endif %}
+
+            <!-- Risk Dashboard (Everyone) -->
+            <a href="/risk">Risk Dashboard</a>
+
+            <!-- Admin Panel (Admin Only) -->
+            {% if session.get("role") == "admin" %}
+                <a href="/admin">Admin Panel</a>
+            {% endif %}
+
+            <!-- Logout -->
+            <a href="/logout" class="logout">Logout</a>
+
+        </div>
+        {% endif %}
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 Smart Campus Service Management System</p>
+    </footer>
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+
+</body>
+</html>

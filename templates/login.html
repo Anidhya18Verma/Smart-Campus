@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+        <h2 class="auth-title">Smart Campus ITSM</h2>
+        <p class="auth-subtitle">Service Management Portal</p>
+
+        <form method="POST" class="auth-form">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Enter your username" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="btn primary full">Login</button>
+        </form>
+
+        <p class="auth-footer">
+            Don't have an account?
+            <a href="/register">Register here</a>
+        </p>
+    </div>
+
+</div>
+
+{% endblock %}
